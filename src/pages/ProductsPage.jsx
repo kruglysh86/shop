@@ -8,7 +8,7 @@ import { products } from '../data/products.js'
  */
 function ProductsPage() {
   return (
-    <>
+    <section className="products-section">
       <h1 className="page-title">Товары</h1>
       <ul className="products-grid">
         {products.map((product) => (
@@ -24,7 +24,7 @@ function ProductsPage() {
           </li>
         ))}
       </ul>
-    </>
+    </section>
   )
 }
 

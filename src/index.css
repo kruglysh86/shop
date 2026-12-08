@@ -89,6 +89,26 @@ body {
   color: var(--text-primary);
 }
 
+.products-section {
+  position: relative;
+  isolation: isolate;
+  padding-bottom: 48px;
+  background-color: var(--bg-page);
+  background-image:
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='72' height='72' viewBox='0 0 72 72'%3E%3Cg fill='none' stroke='%23408898' stroke-width='1.4' stroke-linecap='round' opacity='0.28'%3E%3Cpath d='M36 10v52M18 20l36 32M18 52l36-32'/%3E%3Cpath d='M36 18l-5-5M36 18l5-5M36 54l-5 5M36 54l5 5M22 24l-7 0M22 24l0-7M50 48l7 0M50 48l0 7M22 48l-7 0M22 48l0 7M50 24l7 0M50 24l0-7'/%3E%3C/g%3E%3C/svg%3E"),
+    url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='120' height='120' viewBox='0 0 120 120'%3E%3Cg fill='none' stroke='%23D1E2DC' stroke-width='1.2' stroke-linecap='round' opacity='0.9'%3E%3Cpath d='M90 28v28M80 35l20 14M80 49l20-14'/%3E%3Cpath d='M90 32l-3-3M90 32l3-3M90 52l-3 3M90 52l3 3M83 37l-4 0M83 37l0-4M97 47l4 0M97 47l0 4M83 47l-4 0M83 47l0 4M97 37l4 0M97 37l0-4'/%3E%3C/g%3E%3C/svg%3E");
+  background-size: 72px 72px, 120px 120px;
+  background-position: 0 0, 36px 40px;
+}
+
+.products-section .page-title {
+  margin-top: 32px;
+}
+
+.products-section .products-grid {
+  margin-bottom: 0;
+}
+
 .products-grid {
   display: grid;
   grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
