@@ -14,8 +14,8 @@ const app = initializeApp({
 const db = getFirestore(app)
 const batch = writeBatch(db)
 
-for (const item of products) {
-  batch.set(doc(db, 'products', String(item.id)), item)
+for (const { id, ...data } of products) {
+  batch.set(doc(db, 'products', String(id)), data)
 }
 
 await batch.commit()

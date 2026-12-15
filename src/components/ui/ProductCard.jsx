@@ -1,13 +1,7 @@
 import { Link } from 'react-router-dom'
+import { formatPrice, getDiscount } from '../../lib/format.js'
 import { useAlertStore } from '../../store/useAlertStore.js'
 import { useCartStore } from '../../store/useCartStore.js'
-
-const formatPrice = (value) =>
-  new Intl.NumberFormat('ru-RU', {
-    style: 'currency',
-    currency: 'RUB',
-    maximumFractionDigits: 0,
-  }).format(value)
 
 /**
  * Карточка товара: изображение, название, описание, текущая и предыдущая цена
@@ -25,7 +19,7 @@ const formatPrice = (value) =>
 function ProductCard({ id, image, name, description, price, oldPrice }) {
   const addItem = useCartStore((state) => state.addItem)
   const showAlert = useAlertStore((state) => state.show)
-  const discount = oldPrice > price ? Math.round((1 - price / oldPrice) * 100) : 0
+  const discount = getDiscount(price, oldPrice)
 
   return (
     <article className="product-card">

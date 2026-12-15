@@ -1,37 +1,67 @@
+import { useEffect, useState } from 'react'
 import { Link, Navigate, useParams } from 'react-router-dom'
-import { findProduct } from '../data/products.js'
+import { getProductById } from '../api/products.js'
+import { formatPrice, getDiscount } from '../lib/format.js'
 import { useAlertStore } from '../store/useAlertStore.js'
 import { useCartStore } from '../store/useCartStore.js'
 
-const formatPrice = (value) =>
-  new Intl.NumberFormat('ru-RU', {
-    style: 'currency',
-    currency: 'RUB',
-    maximumFractionDigits: 0,
-  }).format(value)
-
 /**
- * Страница товара: фото, подробный текст, характеристики и кнопка в корзину.
+ * Страница товара: данные берутся из Firestore по id.
  *
  * @returns {import('react').JSX.Element}
  */
 function ProductPage() {
   const { id } = useParams()
-  const product = findProduct(id)
+  const [product, setProduct] = useState(null)
+  const [loading, setLoading] = useState(true)
+  const [missing, setMissing] = useState(false)
   const addItem = useCartStore((state) => state.addItem)
   const quantity = useCartStore(
     (state) => state.items.find((item) => item.id === id)?.quantity ?? 0,
   )
   const showAlert = useAlertStore((state) => state.show)
 
-  if (!product) {
+  useEffect(() => {
+    let cancelled = false
+
+    getProductById(id)
+      .then((item) => {
+        if (cancelled) {
+          return
+        }
+
+        if (!item) {
+          setMissing(true)
+          return
+        }
+
+        setProduct(item)
+      })
+      .catch(() => {
+        if (!cancelled) {
+          setMissing(true)
+        }
+      })
+      .finally(() => {
+        if (!cancelled) {
+          setLoading(false)
+        }
+      })
+
+    return () => {
+      cancelled = true
+    }
+  }, [id])
+
+  if (loading) {
+    return <p className="cart-empty">Загрузка товара…</p>
+  }
+
+  if (missing || !product) {
     return <Navigate to="/" replace />
   }
 
-  const discount =
-    product.oldPrice > product.price
-      ? Math.round((1 - product.price / product.oldPrice) * 100)
-      : 0
+  const discount = getDiscount(product.price, product.oldPrice)
 
   const addToCart = () => {
     addItem({
@@ -57,13 +87,16 @@ function ProductPage() {
         </div>
         <div className="product-detail-body">
           <h1>{product.name}</h1>
-          {product.details.split('\n\n').map((paragraph) => (
-            <p key={paragraph} className="product-story">
-              {paragraph}
-            </p>
-          ))}
+          {(product.details || '')
+            .split('\n\n')
+            .filter(Boolean)
+            .map((paragraph) => (
+              <p key={paragraph} className="product-story">
+                {paragraph}
+              </p>
+            ))}
           <dl className="product-specs">
-            {product.specs.map((spec) => (
+            {(product.specs || []).map((spec) => (
               <div key={spec.label} className="product-spec">
                 <dt>{spec.label}</dt>
                 <dd>{spec.value}</dd>

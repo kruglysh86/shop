@@ -1,9 +1,11 @@
+import { useEffect } from 'react'
 import { BrowserRouter, Navigate, Route, Routes } from 'react-router-dom'
 import Alert from './components/ui/Alert.jsx'
 import Layout from './components/ui/Layout.jsx'
 import CartPage from './pages/CartPage.jsx'
 import ProductPage from './pages/ProductPage.jsx'
 import ProductsPage from './pages/ProductsPage.jsx'
+import { useAuthStore } from './store/useAuthStore.js'
 
 const menuItems = [
   { id: 'products', label: 'Товары', to: '/', end: true },
@@ -16,6 +18,14 @@ const menuItems = [
  * @returns {import('react').JSX.Element}
  */
 function App() {
+  const listen = useAuthStore((state) => state.listen)
+
+  // Следим за сессией Firebase один раз при старте приложения.
+  useEffect(() => {
+    const unsubscribe = listen()
+    return unsubscribe
+  }, [listen])
+
   return (
     <BrowserRouter>
       <Routes>

@@ -1,14 +1,8 @@
 import { useState } from 'react'
 import Stepper from '../components/ui/Stepper.jsx'
+import { formatPrice } from '../lib/format.js'
 import { useAlertStore } from '../store/useAlertStore.js'
 import { useCartStore } from '../store/useCartStore.js'
-
-const formatPrice = (value) =>
-  new Intl.NumberFormat('ru-RU', {
-    style: 'currency',
-    currency: 'RUB',
-    maximumFractionDigits: 0,
-  }).format(value)
 
 /**
  * Страница корзины. Показывает товары, добавленные из каталога.
