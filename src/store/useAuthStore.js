@@ -1,4 +1,5 @@
 import {
+  GithubAuthProvider,
   GoogleAuthProvider,
   createUserWithEmailAndPassword,
   onAuthStateChanged,
@@ -29,6 +30,7 @@ const describeError = (error) =>
   errorMessages[error?.code] ?? 'Не удалось выполнить действие. Попробуйте позже.'
 
 const googleProvider = new GoogleAuthProvider()
+const githubProvider = new GithubAuthProvider()
 
 /**
  * Пользователь и работа с Firebase Auth.
@@ -62,6 +64,15 @@ export const useAuthStore = create((set) => ({
   signInWithGoogle: async () => {
     try {
       await signInWithPopup(auth, googleProvider)
+    } catch (error) {
+      throw new Error(describeError(error))
+    }
+  },
+
+  // Вход через GitHub. При первом входе аккаунт создаётся автоматически.
+  signInWithGitHub: async () => {
+    try {
+      await signInWithPopup(auth, githubProvider)
     } catch (error) {
       throw new Error(describeError(error))
     }
